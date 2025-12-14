@@ -1,8 +1,10 @@
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import './Register.css';
+
 import { AUTH_API_BASE_URL } from '../constants/api';
 import { DATA_KEY_REGISTERED_USER_ID } from '../constants/app';
+
+import './Register.css';
 
 const Register = () => {
   const navigate = useNavigate();

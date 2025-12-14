@@ -4,8 +4,9 @@ import {
   Route,
   Navigate,
 } from 'react-router-dom';
-import Register from './components/Register';
+import Dashboard from './components/Dashboard';
 import Login from './components/Login';
+import Register from './components/Register';
 import './App.css';
 
 function App() {
@@ -13,8 +14,9 @@ function App() {
     <Router>
       <Routes>
         <Route path="/" element={<Navigate to="/register" replace />} />
-        <Route path="/register" element={<Register />} />
+        <Route path="/dashboard" element={<Dashboard />} />
         <Route path="/login" element={<Login />} />
+        <Route path="/register" element={<Register />} />
         {/* Add other routes as needed */}
         <Route
           path="/login"

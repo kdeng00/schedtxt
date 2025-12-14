@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+
 import './Register.css';
 
 const PhoneVerification = ({ phoneNumber, onVerify, onResend }) => {
