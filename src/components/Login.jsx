@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 
 import { AUTH_API_BASE_URL } from '../constants/api';
-import { DATA_KEY_ACCESS_TOKEN } from '../constants/app';
+import { DATA_KEY_ACCESS_TOKEN, DATA_KEY_USER_ID } from '../constants/app';
 
 import './Login.css';
 
@@ -81,6 +81,7 @@ const Login = () => {
         const token = loginResult.access_token;
         console.log(token);
         localStorage.setItem(DATA_KEY_ACCESS_TOKEN, token);
+        localStorage.setItem(DATA_KEY_USER_ID, loginResult.user_id);
         alert(`Login successful! Welcome, ${formData.username}`);
         navigate('/dashboard');
       } else {

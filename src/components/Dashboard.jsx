@@ -1,8 +1,25 @@
 import { useState } from 'react';
+
+import AddContact from './AddContact';
 import './Dashboard.css';
 
 const Dashboard = () => {
   const [activeView, setActiveView] = useState('dashboard');
+  const [showContactForm, setShowContactForm] = useState(false);
+
+  const handleAddContactClick = () => {
+    setShowContactForm(true);
+  };
+
+  const handleContactSuccess = (contactData) => {
+    // Optional: Handle successful creation
+    console.log('Contact created successfully:', contactData);
+
+    // You could:
+    // 1. Refresh the contacts list if you have one
+    // 2. Show a success notification
+    // 3. Update local state with the new contact
+  };
 
   const handleButtonClick = (buttonNumber) => {
     console.log(`Button ${buttonNumber} clicked`);
@@ -58,11 +75,20 @@ const Dashboard = () => {
 
             <button
               className="dashboard-btn secondary"
-              onClick={() => handleButtonClick(2)}
+              onClick={() => handleAddContactClick()}
             >
-              <span className="btn-text">Choice 2</span>
-              <span className="btn-hint">Click for action 2</span>
+              <span className="btn-text">Add Contact</span>
+              <span className="btn-hint">
+                Create contacts to send text messages
+              </span>
             </button>
+
+            {/* Contact Form Modal - Now self-contained */}
+            <AddContact
+              isOpen={showContactForm}
+              onClose={() => setShowContactForm(false)}
+              onSuccess={handleContactSuccess}
+            />
 
             <button
               className="dashboard-btn tertiary"
