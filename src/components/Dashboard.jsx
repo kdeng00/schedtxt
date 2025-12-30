@@ -1,18 +1,20 @@
 import { useState } from 'react';
 
 import AddContact from './AddContact';
+import ViewContact from './ViewContact';
+
 import './Dashboard.css';
 
 const Dashboard = () => {
   const [activeView, setActiveView] = useState('dashboard');
   const [showContactForm, setShowContactForm] = useState(false);
+  const [isPopupOpen, setIsPopupOpen] = useState(false);
 
   const handleAddContactClick = () => {
     setShowContactForm(true);
   };
 
   const handleContactSuccess = (contactData) => {
-    // Optional: Handle successful creation
     console.log('Contact created successfully:', contactData);
 
     // You could:
@@ -92,11 +94,25 @@ const Dashboard = () => {
 
             <button
               className="dashboard-btn tertiary"
-              onClick={() => handleButtonClick(3)}
+              onClick={() => setIsPopupOpen(true)}
+              style={{
+                padding: '12px 24px',
+                background: '#667eea',
+                color: 'white',
+                border: 'none',
+                borderRadius: '6px',
+                cursor: 'pointer',
+                fontSize: '16px',
+              }}
             >
-              <span className="btn-text">Choice 3</span>
-              <span className="btn-hint">Click for action 3</span>
+              View Items
             </button>
+
+            <ViewContact
+              isOpen={isPopupOpen}
+              onClose={() => setIsPopupOpen(false)}
+              title="Item List"
+            />
           </div>
 
           {/* Content based on active view */}

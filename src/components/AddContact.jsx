@@ -6,6 +6,7 @@ import {
   DATA_KEY_ADDED_CONTACT_ID,
   DATA_KEY_USER_ID,
 } from '../constants/app';
+
 import './AddContact.css';
 
 const AddContact = ({ isOpen, onClose, onSuccess }) => {

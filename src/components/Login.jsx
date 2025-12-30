@@ -76,10 +76,8 @@ const Login = () => {
 
       if (reponse.ok) {
         const response = await reponse.json();
-        console.log(`Result: ${response.message}`);
         const loginResult = response.data[0];
         const token = loginResult.access_token;
-        console.log(token);
         localStorage.setItem(DATA_KEY_ACCESS_TOKEN, token);
         localStorage.setItem(DATA_KEY_USER_ID, loginResult.user_id);
         alert(`Login successful! Welcome, ${formData.username}`);
