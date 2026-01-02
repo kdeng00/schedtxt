@@ -2,12 +2,14 @@ import { useState } from 'react';
 
 import AddContact from './AddContact';
 import ViewContact from './ViewContact';
+import ViewSentMessages from './ViewSentMessages';
 
 import './Dashboard.css';
 
 const Dashboard = () => {
   const [activeView, setActiveView] = useState('dashboard');
   const [showContactForm, setShowContactForm] = useState(false);
+  const [isViewSentMessagesOpen, setViewSentMessagesOpen] = useState(false);
   const [isPopupOpen, setIsPopupOpen] = useState(false);
 
   const handleAddContactClick = () => {
@@ -76,6 +78,19 @@ const Dashboard = () => {
             </button>
 
             <button
+              className="dashboard-btn primary"
+              onClick={() => setViewSentMessagesOpen(true)}
+            >
+              <span className="btn-text">Sent messages</span>
+              <span className="btn-hint">View sent messages</span>
+            </button>
+
+            <ViewSentMessages
+              isOpen={isViewSentMessagesOpen}
+              onClose={() => setViewSentMessagesOpen(false)}
+            />
+
+            <button
               className="dashboard-btn secondary"
               onClick={() => handleAddContactClick()}
             >
@@ -105,7 +120,8 @@ const Dashboard = () => {
                 fontSize: '16px',
               }}
             >
-              View Items
+              <span className="btn-text">View Contact</span>
+              <span className="btn-hint">View created contacts</span>
             </button>
 
             <ViewContact
