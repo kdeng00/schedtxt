@@ -1,8 +1,8 @@
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 
-import { AUTH_API_BASE_URL } from '../constants/api';
 import { DATA_KEY_REGISTERED_USER_ID } from '../constants/app';
+import { registerApi, RegisterRequest } from '../api/registerApi';
 
 import './Register.css';
 
@@ -84,23 +84,16 @@ const Register = () => {
       // Prepare data for API call (remove confirmPassword)
       const { confirmPassword, ...userData } = formData;
 
-      const reqBod = {
-        phone_number: userData.phoneNumber,
-        username: userData.username,
-        password: userData.password,
-      };
+      let reqBod = new RegisterRequest();
+      reqBod.phone_number = userData.phoneNumber;
+      reqBod.username = userData.username;
+      reqBod.password = userData.password;
 
-      const response = await fetch(`${AUTH_API_BASE_URL}/api/v1/register`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(reqBod),
-      });
+      const response = await registerApi.registerUser(reqBod);
 
-      if (response.ok) {
+      if (response) {
         alert('Registration successful! Redirecting to login...');
-        const res = await response.json();
-        console.log(`Result: ${res.message}`);
-        localStorage.setItem(DATA_KEY_REGISTERED_USER_ID, res.data[0].id);
+        localStorage.setItem(DATA_KEY_REGISTERED_USER_ID, response.data[0].id);
         navigate('/login');
       } else {
         console.error('Error registering');

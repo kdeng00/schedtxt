@@ -5,11 +5,13 @@ import ViewContact from './ViewContact';
 import ViewSentMessages from './ViewSentMessages';
 
 import './Dashboard.css';
+import SendMessageWizardModal from './SendMessageWizard/SendMessageWizardModal';
 
 const Dashboard = () => {
   const [activeView, setActiveView] = useState('dashboard');
-  const [showContactForm, setShowContactForm] = useState(false);
+  const [isWizardOpen, setIsWizardOpen] = useState(false);
   const [isViewSentMessagesOpen, setViewSentMessagesOpen] = useState(false);
+  const [showContactForm, setShowContactForm] = useState(false);
   const [isPopupOpen, setIsPopupOpen] = useState(false);
 
   const handleAddContactClick = () => {
@@ -25,9 +27,13 @@ const Dashboard = () => {
     // 3. Update local state with the new contact
   };
 
-  const handleButtonClick = (buttonNumber) => {
-    console.log(`Button ${buttonNumber} clicked`);
+  const handleWizardComplete = () => {
     // Add your logic here for each button
+    setIsWizardOpen(false);
+  };
+
+  const handleWizardClose = () => {
+    setIsWizardOpen(false);
   };
 
   const handleNavClick = (view) => {
@@ -71,11 +77,17 @@ const Dashboard = () => {
           <div className="button-grid">
             <button
               className="dashboard-btn primary"
-              onClick={() => handleButtonClick(1)}
+              onClick={() => setIsWizardOpen(true)}
             >
-              <span className="btn-text">Choice 1</span>
-              <span className="btn-hint">Click for action 1</span>
+              <span className="btn-text">Send Message</span>
+              <span className="btn-hint">Send a message</span>
             </button>
+
+            <SendMessageWizardModal
+              isOpen={isWizardOpen}
+              onClose={handleWizardClose}
+              onComplete={handleWizardComplete}
+            />
 
             <button
               className="dashboard-btn primary"
