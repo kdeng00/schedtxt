@@ -7,6 +7,14 @@ export class CreateContactRequest {
   user_id = '';
 }
 
+export class UpdateContactNamesRequest {
+  first_name = '';
+  last_name = '';
+  nickname = '';
+  contact_id = '';
+  user_id = '';
+}
+
 export const contactApi = {
   getContactsWithUserId: async (userId, authBearerToken) => {
     console.log('Fetching contacts');
@@ -51,6 +59,24 @@ export const contactApi = {
         errorData.message ||
           `Failed to create contact. Status: ${response.status}`
       );
+    } else {
+      return response.json();
+    }
+  },
+
+  updateContactNames: async (reqBody, authBearerToken) => {
+    const response = await fetch(`${API_BASE_URL}/api/v1/contact/update`, {
+      method: 'PATCH',
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: authBearerToken,
+      },
+      body: JSON.stringify(reqBody),
+    });
+
+    if (!response.ok) {
+      const errorData = await response.json().catch(() => ({}));
+      throw new Error(errorData.message || `Failed to update contact names.`);
     } else {
       return response.json();
     }

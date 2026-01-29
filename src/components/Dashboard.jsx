@@ -1,18 +1,20 @@
 import { useState } from 'react';
 
 import AddContact from './AddContact';
-import ViewContact from './ViewContact';
+// import ViewContact from './ViewContact';
 import ViewSentMessages from './ViewSentMessages';
 
 import './Dashboard.css';
 import SendMessageWizardModal from './SendMessageWizard/SendMessageWizardModal';
+import ViewContactWizardModal from './ViewContactWizard/ViewContactWizardModal';
 
 const Dashboard = () => {
   const [activeView, setActiveView] = useState('dashboard');
   const [isWizardOpen, setIsWizardOpen] = useState(false);
+  const [isViewContactWizardOpen, setIsViewContactWizardOpen] = useState(false);
   const [isViewSentMessagesOpen, setViewSentMessagesOpen] = useState(false);
   const [showContactForm, setShowContactForm] = useState(false);
-  const [isPopupOpen, setIsPopupOpen] = useState(false);
+  // const [isPopupOpen, setIsPopupOpen] = useState(false);
 
   const handleAddContactClick = () => {
     setShowContactForm(true);
@@ -34,6 +36,14 @@ const Dashboard = () => {
 
   const handleWizardClose = () => {
     setIsWizardOpen(false);
+  };
+
+  const handleViewWizardComplete = () => {
+    setIsViewContactWizardOpen(false);
+  };
+
+  const handleViewWizardClose = () => {
+    setIsViewContactWizardOpen(false);
   };
 
   const handleNavClick = (view) => {
@@ -121,7 +131,7 @@ const Dashboard = () => {
 
             <button
               className="dashboard-btn tertiary"
-              onClick={() => setIsPopupOpen(true)}
+              onClick={() => setIsViewContactWizardOpen(true)}
               style={{
                 padding: '12px 24px',
                 background: '#667eea',
@@ -136,9 +146,10 @@ const Dashboard = () => {
               <span className="btn-hint">View created contacts</span>
             </button>
 
-            <ViewContact
-              isOpen={isPopupOpen}
-              onClose={() => setIsPopupOpen(false)}
+            <ViewContactWizardModal
+              isOpen={isViewContactWizardOpen}
+              onClose={handleViewWizardClose}
+              onComplete={handleViewWizardComplete}
               title="Item List"
             />
           </div>
