@@ -3,15 +3,26 @@ import styles from './SendMessageWizard.module.css';
 import { tokenService } from '../../services/TokenService';
 import { messageApi, CreateMessageRequest } from '../../api/messageApi';
 
-function MessageForm({ message, onMessageChange, onMessageCreated }) {
+function MessageForm({
+  message,
+  onMessageChange,
+  onMessageCreated,
+  onToggleScheduled,
+}) {
   const [characterCount, setCharacterCount] = useState(message.length);
   const [isCreatingMessage, setIsCreatingMessage] = useState(false);
+  const [isScheduledChecked, setIsScheduledChecked] = useState(false);
   const [createdMessage, setCreatedMessage] = useState(null);
 
   const handleMessageChange = (e) => {
     const newMessage = e.target.value;
     onMessageChange(newMessage);
     setCharacterCount(newMessage.length);
+  };
+
+  const handleIsScheduledCheckbox = (event) => {
+    setIsScheduledChecked(event.target.checked);
+    onToggleScheduled(event.target.checked);
   };
 
   const createMessage = async () => {
@@ -38,10 +49,8 @@ function MessageForm({ message, onMessageChange, onMessageCreated }) {
         const createdMessage = response.data[0];
         setCreatedMessage(createdMessage);
         if (onMessageCreated) {
-          console.log('Setting createdMessage');
           onMessageCreated(createdMessage);
         }
-        console.log('Created message: ', createdMessage);
       }
     } catch (error) {
       console.error(error);
@@ -96,6 +105,17 @@ function MessageForm({ message, onMessageChange, onMessageCreated }) {
           <li>Use [Name] placeholder for personalization</li>
           <li>Check spelling and grammar</li>
         </ul>
+      </div>
+      <div>
+        <label>
+          <input
+            type="checkbox"
+            checked={isScheduledChecked}
+            onChange={handleIsScheduledCheckbox}
+            readOnly
+          />
+          Schedule Message
+        </label>
       </div>
     </div>
   );

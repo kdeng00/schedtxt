@@ -5,6 +5,7 @@ function ConfirmationStep({
   selectedContacts,
   createdMessage,
   message,
+  scheduledTime,
   isSubmitting,
 }) {
   // In a real app, you might fetch full contact details here
@@ -86,6 +87,12 @@ function ConfirmationStep({
               </div>
             </div>
           </div>
+        </div>
+
+        {/* Scheduled time Section */}
+        <div>
+          Scheduled time:{' '}
+          {scheduledTime ? scheduledTime.toISOString() : 'No schedule date'}
         </div>
 
         {/* Summary Section */}
