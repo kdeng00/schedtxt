@@ -1,17 +1,18 @@
 import { API_BASE_URL } from '../constants/api';
 
 export class CreateContactRequest {
-  first_name = '';
-  last_name = '';
+  firstname = '';
+  lastname = '';
+  nickname = '';
   phone_number = '';
   user_id = '';
 }
 
 export class UpdateContactNamesRequest {
-  first_name = '';
-  last_name = '';
+  firstname = '';
+  lastname = '';
   nickname = '';
-  contact_id = '';
+  id = '';
   user_id = '';
 }
 

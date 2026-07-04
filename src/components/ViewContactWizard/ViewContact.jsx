@@ -49,15 +49,15 @@ function ViewContact({ selectedContact, onSelectedContact }) {
   const filteredContacts = contacts.filter(
     (contact) =>
       contact.phone_number.toLowerCase().includes(searchTerm.toLowerCase()) ||
-      contact.first_name?.toLowerCase().includes(searchTerm.toLowerCase()) ||
-      contact.last_name?.toLowerCase().includes(searchTerm.toLowerCase()) ||
+      contact.firstname?.toLowerCase().includes(searchTerm.toLowerCase()) ||
+      contact.lastname?.toLowerCase().includes(searchTerm.toLowerCase()) ||
       contact.nickname?.toLowerCase().includes(searchTerm.toLowerCase())
   );
 
   const formatContactDisplay = (contact) => {
     const phone = contact.phone_number || 'No phone';
     const name =
-      [contact.first_name, contact.last_name].filter(Boolean).join(' ') ||
+      [contact.firstname, contact.lastname].filter(Boolean).join(' ') ||
       'Unnamed';
     const nickname = contact.nickname ? `"${contact.nickname}"` : '';
 
@@ -117,7 +117,7 @@ function ViewContact({ selectedContact, onSelectedContact }) {
               onClick={() => onSelectedContact(contact)}
             >
               <div className={styles.contactAvatar}>
-                {contact.first_name?.[0]?.toUpperCase() || '?'}
+                {contact.firstname?.[0]?.toUpperCase() || '?'}
               </div>
               <div className={styles.contactInfo}>
                 <div className={styles.contactMainInfo}>
@@ -131,7 +131,7 @@ function ViewContact({ selectedContact, onSelectedContact }) {
                   )}
                 </div>
                 <div className={styles.contactName}>
-                  {[contact.first_name, contact.last_name]
+                  {[contact.firstname, contact.lastname]
                     .filter(Boolean)
                     .join(' ') || 'Unnamed Contact'}
                 </div>

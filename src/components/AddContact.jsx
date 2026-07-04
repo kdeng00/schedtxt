@@ -11,6 +11,7 @@ const AddContact = ({ isOpen, onClose, onSuccess }) => {
     phoneNumber: '',
     firstName: '',
     lastName: '',
+    nickName: '',
   });
   const [errors, setErrors] = useState({});
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -66,8 +67,9 @@ const AddContact = ({ isOpen, onClose, onSuccess }) => {
       const userId = tokenService.getUserId();
       let contact = new CreateContactRequest();
       contact.phone_number = formData.phoneNumber;
-      contact.first_name = formData.firstName;
-      contact.last_name = formData.lastName;
+      contact.firstname = formData.firstName;
+      contact.lastname = formData.lastName;
+      contact.nickname = formData.nickName;
       contact.user_id = userId;
       const result = await contactApi.createContact(
         contact,
@@ -173,6 +175,23 @@ const AddContact = ({ isOpen, onClose, onSuccess }) => {
                 value={formData.lastName}
                 onChange={handleChange}
                 placeholder="Enter last name (optional)"
+                disabled={isSubmitting}
+              />
+              <span className="form-hint">Optional field</span>
+            </div>
+
+            <div className="form-group">
+              <label htmlFor="nickName" className="form-label">
+                Nick Name
+              </label>
+              <input
+                id="nickName"
+                name="nickName"
+                type="text"
+                className="form-input"
+                value={formData.nickName}
+                onChange={handleChange}
+                placeholder="Enter nick name (optional)"
                 disabled={isSubmitting}
               />
               <span className="form-hint">Optional field</span>

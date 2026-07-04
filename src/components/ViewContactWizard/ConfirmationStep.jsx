@@ -33,11 +33,11 @@ function ConfirmationStep({ selectedContact, contactDetails, isSubmitting }) {
           <span className={styles.reviewLabel}>First Name</span>
           <div className={styles.reviewComparison}>
             <span className={styles.oldValue}>
-              {selectedContact.first_name || 'Not set'}
+              {selectedContact.firstname || 'Not set'}
             </span>
             <span className={styles.arrow}>→</span>
             <span className={styles.newValue}>
-              {contactDetails.first_name || 'Not set'}
+              {contactDetails.firstname || 'Not set'}
             </span>
           </div>
         </div>
@@ -46,11 +46,11 @@ function ConfirmationStep({ selectedContact, contactDetails, isSubmitting }) {
           <span className={styles.reviewLabel}>Last Name</span>
           <div className={styles.reviewComparison}>
             <span className={styles.oldValue}>
-              {selectedContact.last_name || 'Not set'}
+              {selectedContact.lastname || 'Not set'}
             </span>
             <span className={styles.arrow}>→</span>
             <span className={styles.newValue}>
-              {contactDetails.last_name || 'Not set'}
+              {contactDetails.lastname || 'Not set'}
             </span>
           </div>
         </div>
