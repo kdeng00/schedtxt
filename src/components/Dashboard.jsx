@@ -8,6 +8,8 @@ import './Dashboard.css';
 import SendMessageWizardModal from './SendMessageWizard/SendMessageWizardModal';
 import ViewContactWizardModal from './ViewContactWizard/ViewContactWizardModal';
 
+import { APP_NAME } from '../constants/app';
+
 const Dashboard = () => {
   const navigate = useNavigate();
   const [activeView, setActiveView] = useState('dashboard');
@@ -53,7 +55,7 @@ const Dashboard = () => {
       {/* Navbar */}
       <nav className="dashboard-nav">
         <div className="nav-logo">
-          <span className="logo-text">Dashboard</span>
+          <span className="logo-text">{APP_NAME}</span>
         </div>
         <div className="nav-links">
           <button
@@ -61,12 +63,6 @@ const Dashboard = () => {
             onClick={() => handleNavClick('dashboard')}
           >
             Dashboard
-          </button>
-          <button
-            className={`nav-link ${activeView === 'settings' ? 'active' : ''}`}
-            onClick={() => handleNavClick('settings')}
-          >
-            Settings
           </button>
           <button
             className={`nav-link ${activeView === 'profile' ? 'active' : ''}`}
@@ -157,11 +153,6 @@ const Dashboard = () => {
             {activeView === 'dashboard' && (
               <p className="view-text">
                 Dashboard view is active. Select one of the buttons above.
-              </p>
-            )}
-            {activeView === 'settings' && (
-              <p className="view-text">
-                Settings view - Configuration options will go here.
               </p>
             )}
             {activeView === 'profile' && (
