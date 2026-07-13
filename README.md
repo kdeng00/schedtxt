@@ -1,4 +1,4 @@
-# textsender
+# schedtxt
 
 Frontend web app used to send messages
 
